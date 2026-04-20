@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>好奇小书虫·21天科普挑战</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #f8f9fa;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 头部样式 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .user-greeting {
+            font-size: 16px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:active {
+            transform: scale(0.95);
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* 登录页面 */
+        .login-page {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+        }
+        
+        .logo-area {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .logo-sub {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .login-form {
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .form-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        
+        /* 主页面 */
+        .main-page {
+            display: none;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+        
+        /* 进度卡片 */
+        .progress-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .progress-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .progress-day {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .book-info {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .book-cover {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .book-details h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .book-details p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 打卡按钮区域 */
+        .checkin-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        
+        .checkin-btn {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .checkin-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .checkin-btn:disabled {
+            background: #ccc;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .checkin-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            animation: pulse 2s ease-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        .checkin-btn.disabled-pulse::before {
+            animation: none;
+            display: none;
+        }
+        
+        .checkin-status {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .checkin-status.error {
+            color: #e74c3c;
+        }
+        
+        .checkin-status.success {
+            color: #27ae60;
+        }
+        
+        /* 答题弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .modal-subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .question-block {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .question-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            color: #555;
+        }
+        
+        .option:hover:not(.disabled) {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .option.correct {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+        }
+        
+        .option.wrong {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+        
+        .option.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        .option.answered {
+            pointer-events: none;
+        }
+        
+        .modal-footer {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .modal-btn.secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .modal-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* 提示弹窗 */
+        .alert-modal .modal-content {
+            text-align: center;
+            padding: 40px 30px;
+        }
+        
+        .alert-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .alert-message {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .alert-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* 日历视图 - 修改样式 */
+        .calendar-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 12px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        /* 已打卡 - 高亮显示 */
+        .calendar-day.checked {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            transform: scale(1.05);
+        }
+        
+        /* 未打卡 - 灰度显示 */
+        .calendar-day.unchecked {
+            background: #e8e8e8;
+            color: #999;
+            opacity: 0.7;
+        }
+        
+        /* 今天 - 特殊标记 */
+        .calendar-day.today {
+            border: 3px solid #667eea;
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .calendar-day.today.checked {
+            border: 3px solid #fff;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .day-number {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .day-status {
+            font-size: 10px;
+            margin-top: 2px;
+        }
+        
+        /* 规则说明 */
+        .rules-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '🏆';
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .rules-list {
+            list-style: none;
+            font-size: 14px;
+            color: #555;
+            line-height: 2;
+        }
+        
+        .rules-list li::before {
+            content: '📌 ';
+        }
+        
+        /* 奖励区域 */
+        .rewards-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .reward-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .reward-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        
+        .reward-item.unlocked {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 2px solid #667eea;
+        }
+        
+        .reward-icon {
+            font-size: 40px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .reward-info {
+            flex: 1;
+        }
+        
+        .reward-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        
+        .reward-desc {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .reward-status {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        .reward-status.locked {
+            background: #e0e0e0;
+            color: #999;
+        }
+        
+        .reward-status.unlocked {
+            background: #667eea;
+            color: white;
+        }
+        
+        /* 响应式优化 */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 成功动画 */
+        .success-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            animation: successPop 0.6s ease;
+            z-index: 2000;
+            pointer-events: none;
+        }
+        
+        @keyframes successPop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 登录页面 -->
+        <div id="loginPage" class="login-page">
+            <div class="logo-area">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">好奇小书虫</div>
+                <div class="logo-sub">21天科普挑战</div>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">小朋友姓名</label>
+                    <input type="text" id="childName" class="form-input" placeholder="请输入你的姓名" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">家长手机号</label>
+                    <input type="tel" id="parentPhone" class="form-input" placeholder="请输入家长手机号" maxlength="11">
+                </div>
+                <button class="submit-btn" onclick="login()">开始挑战</button>
+            </div>
+        </div>
+
+        <!-- 主页面 -->
+        <div id="mainPage" class="main-page" style="display: none;">
+            <div class="header">
+                <div class="header-top">
+                    <div class="user-greeting">你好，<span id="displayName">同学</span>！</div>
+                    <button class="logout-btn" onclick="logout()">退出登录</button>
+                </div>
+                <div class="title">好奇小书虫</div>
+                <div class="subtitle">21天科普挑战</div>
+            </div>
+
+            <div style="padding: 20px;">
+                <!-- 进度卡片 -->
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="progress-title">今日阅读任务</div>
+                        <div class="progress-day">第 <span id="currentDay">1</span> 天</div>
+                    </div>
+                    
+                    <div class="book-info">
+                        <div class="book-cover" id="bookIcon">🔭</div>
+                        <div class="book-details">
+                            <h3 id="bookTitle">《DK儿童太空百科全书》</h3>
+                            <p id="bookDesc">探索宇宙奥秘，了解太阳系、恒星和星系的奇妙世界</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">已完成 <span id="completedDays">0</span> / 21 天</div>
+                </div>
+
+                <!-- 打卡按钮 -->
+                <div class="checkin-section">
+                    <button id="checkinBtn" class="checkin-btn" onclick="openQuiz()">
+                        我要打卡
+                    </button>
+                    <div class="checkin-status" id="checkinStatus">今日还未打卡，快来挑战吧！</div>
+                </div>
+
+                <!-- 21天日历 -->
+                <div class="calendar-section">
+                    <div class="section-title" style="margin-bottom: 15px;">📅 打卡日历</div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 奖励区域 -->
+                <div class="rewards-section">
+                    <div class="section-title">我的奖励</div>
+                    <div class="reward-list">
+                        <div class="reward-item" id="reward7">
+                            <div class="reward-icon">🥉</div>
+                            <div class="reward-info">
+                                <div class="reward-name">阅读小达人</div>
+                                <div class="reward-desc">连续打卡7天解锁</div>
+                            </div>
+                            <div class="reward-status locked" id="status7">未解锁</div>
+                        </div>
+                        <div class="reward-item" id="reward14">
+                            <div class="reward-icon">🥈</div>
+                            <div class="reward-info">
+                                <div class="reward-name">科普小专家</div>
+                                <div class="reward-desc">连续打卡14天解锁</div>
+                            </div>
+                            <div class="reward-status locked" id="status14">未解锁</div>
+                        </div>
+                        <div class="reward-item" id="reward21">
+                            <div class="reward-icon">🥇</div>
+                            <div class="reward-info">
+                                <div class="reward-name">好奇小书虫</div>
+                                <div class="reward-desc">连续打卡21天解锁实物奖励+奖状</div>
+                            </div>
+                            <div class="reward-status locked" id="status21">未解锁</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 规则说明 -->
+                <div class="rules-section">
+                    <div class="section-title" style="margin-bottom: 15px;">📋 活动规则</div>
+                    <ul class="rules-list">
+                        <li>连续打卡21天，每天阅读指定科普书籍</li>
+                        <li>每3天读完一本书，共7本精选科普读物</li>
+                        <li>每天需答对3道选择题才能打卡成功</li>
+                        <li>每天仅有一次答题机会，答错无法重复</li>
+                        <li>只能打卡当天，不可补卡或预打卡</li>
+                        <li>连续7天/14天/21天分别获得不同级别奖励</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 答题弹窗 -->
+        <div id="quizModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">📖 阅读知识问答</div>
+                    <div class="modal-subtitle">答对3道题即可完成今日打卡</div>
+                </div>
+                <div id="questionsContainer">
+                    <!-- 动态生成题目 -->
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn secondary" onclick="closeQuiz()">取消</button>
+                    <button class="modal-btn primary" id="submitQuizBtn" onclick="submitQuiz()" disabled>提交答案</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提示弹窗 -->
+        <div id="alertModal" class="modal alert-modal">
+            <div class="modal-content">
+                <div class="alert-icon" id="alertIcon">✅</div>
+                <div class="alert-title" id="alertTitle">打卡成功</div>
+                <div class="alert-message" id="alertMessage">祝贺你今天阅读打卡成功，继续保持啊！</div>
+                <button class="alert-btn" onclick="closeAlert()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 7本精选科普书籍
+        const books = [
+            {
+                title: "《DK儿童太空百科全书》",
+                icon: "🔭",
+                category: "天文学",
+                desc: "探索宇宙奥秘，了解太阳系、恒星和星系的奇妙世界"
+            },
+            {
+                title: "《给孩子的中国国家地理》",
+                icon: "🌍",
+                category: "地理学",
+                desc: "走遍中国大好河山，了解自然地理与人文地理知识"
+            },
+            {
+                title: "《植物知道生命的答案》",
+                icon: "🌱",
+                category: "植物学",
+                desc: "探索植物的秘密生活，了解植物如何感知世界"
+            },
+            {
+                title: "《这就是物理》",
+                icon: "⚡",
+                category: "物理化学",
+                desc: "用漫画解读物理奥秘，轻松掌握声光热力电知识"
+            },
+            {
+                title: "《昆虫记》",
+                icon: "🦋",
+                category: "动物学",
+                desc: "法布尔经典著作，观察昆虫世界的生命密码"
+            },
+            {
+                title: "《疯狂人体进化史》",
+                icon: "🧬",
+                category: "医学/生物",
+                desc: "探索人体进化的奥秘，了解我们的身体是如何形成的"
+            },
+            {
+                title: "《给孩子的科技史》",
+                icon: "🔬",
+                category: "科学史",
+                desc: "从四大发明到现代航天，了解改变世界的科技瞬间"
+            }
+        ];
+
+        // 题库（每本书3天，每天3题，共63题）
+        const questionBank = {
+            0: [ // 第1-3天：天文学
+                [
+                    {q: "太阳系中最大的行星是哪一颗？", options: ["地球", "木星", "土星", "火星"], a: 1},
+                    {q: "月球绕地球转一圈大约需要多长时间？", options: ["一天", "一个月", "一年", "一周"], a: 1},
+                    {q: "银河系是什么形状？", options: ["球形", "圆盘形", "正方形", "三角形"], a: 1}
+                ],
+                [
+                    {q: "太阳是什么类型的天体？", options: ["行星", "卫星", "恒星", "彗星"], a: 2},
+                    {q: "第一个登上月球的人是谁？", options: ["阿姆斯特朗", "加加林", "杨利伟", "爱因斯坦"], a: 0},
+                    {q: "黑洞的特点是？", options: ["会发光", "引力极强", "温度很低", "体积很小"], a: 1}
+                ],
+                [
+                    {q: "地球到太阳的平均距离称为？", options: ["光年", "天文单位", "千米", "英里"], a: 1},
+                    {q: "彗星主要由什么组成？", options: ["岩石", "冰和尘埃", "金属", "气体"], a: 1},
+                    {q: "北斗七星属于哪个星座？", options: ["大熊座", "小熊座", "猎户座", "仙女座"], a: 0}
+                ]
+            ],
+            1: [ // 第4-6天：地理学
+                [
+                    {q: "世界上最高的山峰是？", options: ["富士山", "珠穆朗玛峰", "泰山", "华山"], a: 1},
+                    {q: "长江流入哪个海洋？", options: ["渤海", "黄海", "东海", "南海"], a: 2},
+                    {q: "地球表面大部分被什么覆盖？", options: ["陆地", "海洋", "冰川", "沙漠"], a: 1}
+                ],
+                [
+                    {q: "地震是由什么引起的？", options: ["刮风", "地壳运动", "下雨", "太阳活动"], a: 1},
+                    {q: "中国最大的岛屿是？", options: ["海南岛", "台湾岛", "崇明岛", "舟山岛"], a: 1},
+                    {q: "赤道是？", options: ["经线", "纬线", "国界线", "山脉"], a: 1}
+                ],
+                [
+                    {q: "黄土高原位于中国哪个地区？", options: ["东北", "华北", "西北", "西南"], a: 2},
+                    {q: "世界上最深的海沟是？", options: ["马里亚纳海沟", "汤加海沟", "日本海沟", "菲律宾海沟"], a: 0},
+                    {q: "季风气候的特点是？", options: ["四季如春", "雨热同期", "终年干旱", "常年寒冷"], a: 1}
+                ]
+            ],
+            2: [ // 第7-9天：植物学
+                [
+                    {q: "植物通过什么部位吸收水分？", options: ["叶子", "茎", "根", "花"], a: 2},
+                    {q: "光合作用需要什么？", options: ["阳光", "月光", "灯光", "星光"], a: 0},
+                    {q: "仙人掌的刺其实是？", options: ["叶子", "茎", "根", "花"], a: 0}
+                ],
+                [
+                    {q: "种子发芽需要什么条件？", options: ["水、空气、适宜温度", "只需要水", "只需要阳光", "只需要土壤"], a: 0},
+                    {q: "世界上最大的花是？", options: ["玫瑰", "牡丹", "大王花", "向日葵"], a: 2},
+                    {q: "植物向光生长的现象叫？", options: ["向光性", "向地性", "向水性", "向触性"], a: 0}
+                ],
+                [
+                    {q: "银杏树被称为？", options: ["活化石", "常青树", "果树", "观赏树"], a: 0},
+                    {q: "植物运输水分的组织叫？", options: ["导管", "筛管", "韧皮部", "形成层"], a: 0},
+                    {q: "睡莲为什么能浮在水面？", options: ["叶子有气囊", "叶子防水", "叶子很轻", "根系发达"], a: 0}
+                ]
+            ],
+            3: [ // 第10-12天：物理化学
+                [
+                    {q: "水在多少摄氏度结冰？", options: ["0度", "10度", "100度", "-10度"], a: 0},
+                    {q: "彩虹有几种颜色？", options: ["5种", "6种", "7种", "8种"], a: 2},
+                    {q: "声音在什么中传播最快？", options: ["空气", "水", "固体", "真空"], a: 2}
+                ],
+                [
+                    {q: "磁铁能吸引什么材料？", options: ["木头", "塑料", "铁", "纸"], a: 2},
+                    {q: "镜子成像利用的是光的？", options: ["折射", "反射", "散射", "衍射"], a: 1},
+                    {q: "物体燃烧需要什么？", options: ["氧气", "氮气", "二氧化碳", "氢气"], a: 0}
+                ],
+                [
+                    {q: "摩擦力与什么有关？", options: ["接触面粗糙程度", "颜色", "形状", "温度"], a: 0},
+                    {q: "酸碱中和反应会生成？", options: ["盐和水", "气体", "金属", "酸"], a: 0},
+                    {q: "电路中电流的单位是？", options: ["伏特", "安培", "欧姆", "瓦特"], a: 1}
+                ]
+            ],
+            4: [ // 第13-15天：动物学
+                [
+                    {q: "蜜蜂采蜜是为了？", options: ["玩耍", "储存食物", "筑巢", "攻击"], a: 1},
+                    {q: "蝴蝶的生命周期包括？", options: ["卵-幼虫-蛹-成虫", "卵-成虫", "幼虫-成虫", "卵-蛹-成虫"], a: 0},
+                    {q: "蜘蛛有几条腿？", options: ["6条", "8条", "10条", "4条"], a: 1}
+                ],
+                [
+                    {q: "候鸟迁徙主要是为了？", options: ["寻找食物和繁殖地", "旅游", "逃避天敌", "玩耍"], a: 0},
+                    {q: "蚂蚁通过什么交流？", options: ["触角", "声音", "颜色", "光"], a: 0},
+                    {q: "变色龙变色是为了？", options: ["调节体温", "伪装和沟通", "好看", "治病"], a: 1}
+                ],
+                [
+                    {q: "企鹅生活在？", options: ["北极", "南极", "赤道", "沙漠"], a: 1},
+                    {q: "蝙蝠晚上靠什么导航？", options: ["眼睛", "超声波", "嗅觉", "触觉"], a: 1},
+                    {q: "蚕宝宝吐丝是为了？", options: ["做茧", "玩耍", "捕食", "逃跑"], a: 0}
+                ]
+            ],
+            5: [ // 第16-18天：医学/生物
+                [
+                    {q: "人体最大的器官是？", options: ["心脏", "肝脏", "皮肤", "大脑"], a: 2},
+                    {q: "血液在身体里由什么推动循环？", options: ["肺", "心脏", "胃", "肾"], a: 1},
+                    {q: "牙齿最坚硬的部分是？", options: ["牙髓", "牙釉质", "牙本质", "牙龈"], a: 1}
+                ],
+                [
+                    {q: "人体有多少块骨头？", options: ["106块", "206块", "306块", "406块"], a: 1},
+                    {q: "眼睛里的哪个部分像相机镜头？", options: ["视网膜", "晶状体", "角膜", "瞳孔"], a: 1},
+                    {q: "消化食物的主要器官是？", options: ["胃和小肠", "大肠", "肝脏", "胰腺"], a: 0}
+                ],
+                [
+                    {q: "人为什么会打哈欠？", options: ["缺氧或疲劳", "饿了", "渴了", "冷了"], a: 0},
+                    {q: "DNA的中文名称是？", options: ["核糖核酸", "脱氧核糖核酸", "蛋白质", "氨基酸"], a: 1},
+                    {q: "疫苗的作用是？", options: ["预防疾病", "治疗疾病", "止痛", "消炎"], a: 0}
+                ]
+            ],
+            6: [ // 第19-21天：科学史
+                [
+                    {q: "中国古代四大发明不包括？", options: ["造纸术", "指南针", "火药", "电灯"], a: 3},
+                    {q: "谁提出了万有引力定律？", options: ["牛顿", "爱因斯坦", "爱迪生", "达尔文"], a: 0},
+                    {q: "电话是谁发明的？", options: ["贝尔", "爱迪生", "特斯拉", "法拉第"], a: 0}
+                ],
+                [
+                    {q: "爱迪生发明了？", options: ["电灯", "电话", "飞机", "汽车"], a: 0},
+                    {q: "中国第一颗人造卫星叫？", options: ["东方红一号", "嫦娥一号", "天宫一号", "神舟一号"], a: 0},
+                    {q: "爱因斯坦最著名的理论是？", options: ["相对论", "进化论", "细胞学说", "地心说"], a: 0}
+                ],
+                [
+                    {q: "屠呦呦因为发现什么获得诺贝尔奖？", options: ["青霉素", "青蒿素", "胰岛素", "维生素"], a: 1},
+                    {q: "袁隆平被称为？", options: ["杂交水稻之父", "航天之父", "原子弹之父", "铁路之父"], a: 0},
+                    {q: "中国第一个进入太空的宇航员是？", options: ["杨利伟", "翟志刚", "景海鹏", "刘洋"], a: 0}
+                ]
+            ]
+        };
+
+        // 全局状态
+        let currentUser = null;
+        let userData = {};
+        let currentQuestions = [];
+        let currentAnswers = [null, null, null];
+        let quizSubmitted = false;
+
+        // 初始化
+        function init() {
+            const saved = localStorage.getItem('curiousBookwormUser');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                loadUserData();
+                showMainPage();
+            }
+        }
+
+        // 登录
+        function login() {
+            const name = document.getElementById('childName').value.trim();
+            const phone = document.getElementById('parentPhone').value.trim();
+            
+            if (!name) {
+                showAlert('❌', '请输入姓名', '请填写小朋友的姓名才能开始挑战哦！');
+                return;
+            }
+            if (!phone || !/^1\d{10}$/.test(phone)) {
+                showAlert('❌', '手机号格式错误', '请输入正确的11位手机号码！');
+                return;
+            }
+            
+            currentUser = { name, phone, loginTime: new Date().toISOString() };
+            localStorage.setItem('curiousBookwormUser', JSON.stringify(currentUser));
+            
+            // 初始化用户数据
+            if (!localStorage.getItem('bookworm_' + phone)) {
+                userData = {
+                    checkins: {}, // 存储每天打卡状态
+                    currentDay: 1, // 当前应该打卡的天数
+                    lastCheckinDate: null,
+                    answers: {} // 记录每天的答题状态
+                };
+                saveUserData();
+            } else {
+                loadUserData();
+            }
+            
+            showMainPage();
+        }
+
+        // 退出登录
+        function logout() {
+            if (confirm('确定要退出登录吗？')) {
+                currentUser = null;
+                localStorage.removeItem('curiousBookwormUser');
+                location.reload();
+            }
+        }
+
+        // 加载用户数据
+        function loadUserData() {
+            const data = localStorage.getItem('bookworm_' + currentUser.phone);
+            if (data) {
+                userData = JSON.parse(data);
+                calculateCurrentDay();
+            }
+        }
+
+        // 保存用户数据
+        function saveUserData() {
+            if (currentUser) {
+                localStorage.setItem('bookworm_' + currentUser.phone, JSON.stringify(userData));
+            }
+        }
+
+        // 计算当前天数（连续21天，不跳过节假日）
+        function calculateCurrentDay() {
+            const today = new Date().toDateString();
+            
+            // 如果今天已经打过卡，显示今天
+            if (userData.checkins[today] && userData.checkins[today].completed) {
+                return;
+            }
+            
+            // 检查是否断签（超过1天没打卡）
+            if (userData.lastCheckinDate) {
+                const lastDate = new Date(userData.lastCheckinDate);
+                const todayDate = new Date();
+                const diffDays = Math.floor((todayDate - lastDate) / (1000 * 60 * 60 * 24));
+                
+                // 如果断签超过1天，仍然继续下一天，但不能补卡
+                if (diffDays > 1) {
+                    // 继续下一天，不断签不重置
+                }
+            }
+        }
+
+        // 显示主页面
+        function showMainPage() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+            document.getElementById('displayName').textContent = currentUser.name;
+            
+            updateDisplay();
+        }
+
+        // 更新显示
+        function updateDisplay() {
+            // 计算当前天数和书籍
+            let day = userData.currentDay;
+            if (day > 21) day = 21;
+            
+            const bookIndex = Math.floor((day - 1) / 3);
+            const book = books[Math.min(bookIndex, 6)];
+            
+            document.getElementById('currentDay').textContent = day;
+            document.getElementById('bookTitle').textContent = book.title;
+            document.getElementById('bookIcon').textContent = book.icon;
+            document.getElementById('bookDesc').textContent = book.desc;
+            
+            // 更新进度
+            const completed = Object.values(userData.checkins).filter(c => c.completed).length;
+            document.getElementById('completedDays').textContent = completed;
+            document.getElementById('progressFill').style.width = (completed / 21 * 100) + '%';
+            
+            // 更新日历
+            renderCalendar();
+            
+            // 更新奖励状态
+            updateRewards(completed);
+            
+            // 更新打卡按钮状态
+            updateCheckinButton(day);
+        }
+
+        // 渲染日历 - 修改：已打卡高亮，未打卡灰度
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 1; i <= 21; i++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day';
+                
+                // 检查该天是否已打卡（通过checkins对象查找）
+                let isChecked = false;
+                for (let date in userData.checkins) {
+                    if (userData.checkins[date].day === i && userData.checkins[date].completed) {
+                        isChecked = true;
+                        break;
+                    }
+                }
+                
+                // 是否是今天
+                const isToday = i === userData.currentDay;
+                
+                if (isChecked) {
+                    // 已打卡 - 高亮显示
+                    dayDiv.classList.add('checked');
+                } else if (isToday) {
+                    // 今天未打卡 - 特殊标记（白色背景+紫色边框）
+                    dayDiv.classList.add('today');
+                } else {
+                    // 未打卡（未来或错过）- 灰度显示
+                    dayDiv.classList.add('unchecked');
+                }
+                
+                dayDiv.innerHTML = `
+                    <div class="day-number">${i}</div>
+                    <div class="day-status">${isChecked ? '✓' : ''}</div>
+                `;
+                
+                grid.appendChild(dayDiv);
+            }
+        }
+
+        // 更新奖励状态
+        function updateRewards(completed) {
+            const rewards = [
+                { days: 7, id: 'reward7', statusId: 'status7', name: '阅读小达人' },
+                { days: 14, id: 'reward14', statusId: 'status14', name: '科普小专家' },
+                { days: 21, id: 'reward21', statusId: 'status21', name: '好奇小书虫' }
+            ];
+            
+            rewards.forEach(r => {
+                const el = document.getElementById(r.id);
+                const statusEl = document.getElementById(r.statusId);
+                
+                if (completed >= r.days) {
+                    el.classList.add('unlocked');
+                    statusEl.classList.remove('locked');
+                    statusEl.classList.add('unlocked');
+                    statusEl.textContent = '已解锁';
+                }
+            });
+        }
+
+        // 更新打卡按钮
+        function updateCheckinButton(day) {
+            const btn = document.getElementById('checkinBtn');
+            const status = document.getElementById('checkinStatus');
+            const today = new Date().toDateString();
+            
+            // 检查今天是否已经打卡完成
+            if (userData.checkins[today] && userData.checkins[today].completed) {
+                btn.disabled = true;
+                btn.classList.add('disabled-pulse');
+                btn.textContent = '已打卡';
+                status.textContent = '今日已完成打卡，明天继续加油！';
+                status.className = 'checkin-status success';
+                return;
+            }
+            
+            // 检查是否答过题但没答对（今天答题失败）
+            if (userData.answers[today]) {
+                const ans = userData.answers[today];
+                if (ans.completed) {
+                    // 全部答对了应该已经打卡成功了，这里防止意外
+                    btn.disabled = true;
+                    btn.textContent = '已打卡';
+                    status.textContent = '今日已完成打卡！';
+                    status.className = 'checkin-status success';
+                } else if (ans.answers.filter(a => a !== null).length === 3) {
+                    // 答完了但没全对
+                    btn.disabled = true;
+                    btn.classList.add('disabled-pulse');
+                    status.textContent = '题目没有全部答对，很抱歉今天无法打卡，继续加油啊！';
+                    status.className = 'checkin-status error';
+                } else {
+                    // 答了一部分，可以继续答
+                    btn.disabled = false;
+                    btn.classList.remove('disabled-pulse');
+                    btn.textContent = '继续答题';
+                    status.textContent = '你还有题目未完成，继续加油！';
+                    status.className = 'checkin-status';
+                }
+            } else {
+                // 今天还没开始答题
+                btn.disabled = false;
+                btn.classList.remove('disabled-pulse');
+                btn.textContent = '我要打卡';
+                status.textContent = '今日还未打卡，快来挑战吧！';
+                status.className = 'checkin-status';
+            }
+        }
+
+        // 打开答题
+        function openQuiz() {
+            const today = new Date().toDateString();
+            const day = userData.currentDay;
+            
+            // 检查是否已经答过题
+            if (userData.answers[today]) {
+                const saved = userData.answers[today];
+                currentAnswers = [...saved.answers];
+                quizSubmitted = saved.completed || currentAnswers.filter(a => a !== null).length === 3;
+            } else {
+                currentAnswers = [null, null, null];
+                quizSubmitted = false;
+            }
+            
+            // 获取题目
+            const bookIndex = Math.floor((day - 1) / 3);
+            const dayInBook = (day - 1) % 3;
+            currentQuestions = questionBank[bookIndex][dayInBook];
+            
+            renderQuestions();
+            document.getElementById('quizModal').style.display = 'flex';
+        }
+
+        // 渲染题目
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            currentQuestions.forEach((q, idx) => {
+                const block = document.createElement('div');
+                block.className = 'question-block';
+                
+                // 检查该题是否已答过
+                const isAnswered = currentAnswers[idx] !== null;
+                const isCorrect = isAnswered && currentAnswers[idx] === q.a;
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIdx) => {
+                    let className = 'option';
+                    if (isAnswered) {
+                        className += ' answered disabled';
+                        if (optIdx === q.a) {
+                            className += ' correct';
+                        } else if (optIdx === currentAnswers[idx] && !isCorrect) {
+                            className += ' wrong';
+                        }
+                    } else if (currentAnswers[idx] === optIdx) {
+                        className += ' selected';
+                    }
+                    
+                    optionsHtml += `<div class="${className}" onclick="selectOption(${idx}, ${optIdx})">${opt}</div>`;
+                });
+                
+                block.innerHTML = `
+                    <div class="question-text">${idx + 1}. ${q.q}</div>
+                    <div class="options">${optionsHtml}</div>
+                `;
+                
+                container.appendChild(block);
+            });
+            
+            // 更新提交按钮
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (quizSubmitted) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = '已提交';
+            } else {
+                const allAnswered = currentAnswers.every(a => a !== null);
+                submitBtn.disabled = !allAnswered;
+                submitBtn.textContent = '提交答案';
+            }
+        }
+
+        // 选择选项
+        function selectOption(qIdx, optIdx) {
+            if (quizSubmitted) return;
+            if (currentAnswers[qIdx] !== null) return; // 已答过不能改
+            
+            currentAnswers[qIdx] = optIdx;
+            renderQuestions();
+        }
+
+        // 提交答案
+        function submitQuiz() {
+            if (quizSubmitted) return;
+            
+            let correctCount = 0;
+            currentAnswers.forEach((ans, idx) => {
+                if (ans === currentQuestions[idx].a) correctCount++;
+            });
+            
+            const today = new Date().toDateString();
+            const allCorrect = correctCount === 3;
+            
+            // 保存答题记录
+            userData.answers[today] = {
+                answers: [...currentAnswers],
+                completed: allCorrect,
+                timestamp: new Date().toISOString()
+            };
+            
+            if (allCorrect) {
+                // 打卡成功
+                userData.checkins[today] = {
+                    day: userData.currentDay,
+                    completed: true,
+                    timestamp: new Date().toISOString()
+                };
+                userData.lastCheckinDate = today;
+                userData.currentDay++;
+                saveUserData();
+                
+                closeQuiz();
+                showSuccessAnimation();
+                setTimeout(() => {
+                    showAlert('🎉', '打卡成功', '祝贺你今天阅读打卡成功，继续保持啊！');
+                    updateDisplay();
+                }, 600);
+            } else {
+                saveUserData();
+                closeQuiz();
+                showAlert('😔', '打卡失败', '题目没有全部答对，很抱歉今天无法打卡，继续加油啊！');
+                updateDisplay();
+            }
+            
+            quizSubmitted = true;
+        }
+
+        // 关闭答题
+        function closeQuiz() {
+            document.getElementById('quizModal').style.display = 'none';
+        }
+
+        // 显示提示
+        function showAlert(icon, title, message) {
+            document.getElementById('alertIcon').textContent = icon;
+            document.getElementById('alertTitle').textContent = title;
+            document.getElementById('alertMessage').textContent = message;
+            document.getElementById('alertModal').style.display = 'flex';
+        }
+
+        // 关闭提示
+        function closeAlert() {
+            document.getElementById('alertModal').style.display = 'none';
+        }
+
+        // 成功动画
+        function showSuccessAnimation() {
+            const div = document.createElement('div');
+            div.className = 'success-animation';
+            div.textContent = '🎉';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 1000);
+        }
+
+        // 页面加载时初始化
+        window.onload = init;
+    </script>
+</body>
+</html>
